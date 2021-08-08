@@ -30,4 +30,4 @@ Precompiled flutter_translation_sheet:main.
 1.0.15+31
 ```
 
-Now let's see how to setup a project.
+Now let's see how to [Setup a project](https://github.com/roipeker/flutter_translation_sheet/wiki/Configuration-setup).
