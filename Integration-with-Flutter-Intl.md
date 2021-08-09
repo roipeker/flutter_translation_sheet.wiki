@@ -273,7 +273,7 @@ return Scaffold(
   ),
 ```
 
-![SimpleLangPicker](https://media.giphy.com/media/ftnE6PSkXSYzlX87Ob/giphy.gif)
+![SimpleLangPicker](https://media.giphy.com/media/k6BKda7UtPyme5HbA2/giphy.gif)
 
 
 The power of **fts** is the simplicity to keep a single structured data source.
@@ -298,7 +298,7 @@ Right away, new columns in your worksheet will hold the new available locales wi
 
 ... hot-reload
 
-![new locales on hot reload](https://media.giphy.com/media/dL0pkb0ZcffJmCSeoh/giphy.gif)
+![new locales on hot reload](https://media.giphy.com/media/ftnE6PSkXSYzlX87Ob/giphy.gif)
 
 ### Localizing iOS and MacOS
 
