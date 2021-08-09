@@ -1,5 +1,20 @@
 This sample shows how to integrate with the [official Flutter](https://flutter.dev/docs/development/accessibility-and-localization/internationalization) approach.
 
+#### Summary:
+
+* [Step 1](#step-1)
+* [Step 2](#step-2)
+* [Step 3](#step-3)
+* [Step 4](#step-4)
+* [Step 5](#step-5)
+* [Step 6](#step-6)
+* [Pluralization](#pluralization)
+* [Modifying Translations](#modifying-translations)
+* [Localizing iOS and MacOS](#localizing-ios-and-macos)
+
+***
+
+
 ## step 1
 
 If you come from the [Setup Wiki](https://github.com/roipeker/flutter_translation_sheet/wiki/Configuration-setup), delete the following folders and their contents so you can start clean:
@@ -301,7 +316,7 @@ Right away, new columns in your worksheet will hold the new available locales wi
 ![new locales on hot reload](https://media.giphy.com/media/ftnE6PSkXSYzlX87Ob/giphy.gif)
 
 
-## Pluralization
+## pluralization
 
 Based on the [official docs](https://docs.google.com/document/d/10e0saTfAv32OZLRmONy866vnaw0I2jwL8zukykpgWBc/edit), the supported plural forms are:
 
