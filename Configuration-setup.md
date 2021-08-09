@@ -115,9 +115,9 @@ Congratulations! Take a look at your browser:
 
 It processed the contents of `strings/sample.yaml` and `strings/home.yaml`... that's the sample content generated the first time we run the tool in the project dir.
 
-Now, You can make your own yaml (or reuse that one) and change the entry point in trconfig.yaml (`entry_file: translations/app.yaml`), but we will leave that for later.
+Now, You can make your own yaml (or reuse that one) and change the entry point in trconfig.yaml (`entry_file: translations/app.yaml`), but we will leave that [for later](https://github.com/roipeker/flutter_translation_sheet/wiki/Integration-with-Flutter-Intl).
 
-If we take a look at the rest of the parameters available in trconfig.yaml we can see that by default is creating json files (`output_json_template`) and some dart files in lib/i18n/ (based on `dart:output_dir:`). Those files could be useful for our localization code later.
+If we take a look at the rest of the parameters available in trconfig.yaml we can see that by default is creating json files (`output_json_template`) and some dart files in lib/i18n/ (based on `dart:output_dir:`). Those files will be useful when [performing i18n integration](https://github.com/roipeker/flutter_translation_sheet/wiki/Integration-with-Flutter-Intl).
 
 Let's take a final look at trconfig.yaml, as it's the core of the configuration setup:
 
@@ -192,4 +192,6 @@ gsheets:
 > _Quick clarification_:
 >
 > Flutter Translation Sheet is like a manager tool for your Strings translations. That means, by itself is not a library that you use directly in Flutter that fulfills all your localization needs, but a middle man that totally simplifies the job of using other Flutter packages, hoping to make your development experience much more dynamic.
+
+Check how to [integrate with Flutter's Intl generator](https://github.com/roipeker/flutter_translation_sheet/wiki/Integration-with-Flutter-Intl) 
 
