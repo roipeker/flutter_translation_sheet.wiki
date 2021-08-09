@@ -121,7 +121,7 @@ gsheets:
 
 ## step 4
 
-In your cli execute `fts run`. The output might be a little verbose, but shows you the progress while it tries to sync the data, clearing some, now, inexistent keys from the sheet and creating new rows for the data we just defined in strings.yaml
+In the Terminal execute `fts run` again. The output might be a little verbose, but shows you the progress while it tries to sync the data, clearing some, now, inexistent keys from the sheet and creating new rows for the data we just defined in strings.yaml
 
 The worksheet might look like this:
 ![new data in google sheet](https://user-images.githubusercontent.com/33768711/128652024-81d71d33-e4de-4271-8a60-dcf9db1aa537.png)
