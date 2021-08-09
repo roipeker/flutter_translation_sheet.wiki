@@ -232,6 +232,8 @@ Widget build(BuildContext context) {
 
 ![intl counter app localized to 'es'](https://user-images.githubusercontent.com/33768711/128653172-98a7eacd-c63e-4440-b0c2-d54c658ab524.png)
 
+Seems like GoogleTranslate didn't translate it properly the text, [you will see later](#modifying-translations) how to modify the translations.
+
 ## step 6
 
 ### fts code utilities:
