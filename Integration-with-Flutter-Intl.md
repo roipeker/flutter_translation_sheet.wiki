@@ -246,7 +246,7 @@ class MyApp extends StatelessWidget {
         supportedLocales: AppLocales.supportedLocales, /// a list of predefined Locales
         locale: locale,
         localizationsDelegates: [
-          AppLocalizations.delegate, // Add this line
+          AppLocalizations.delegate,
           GlobalMaterialLocalizations.delegate,
           GlobalWidgetsLocalizations.delegate,
           GlobalCupertinoLocalizations.delegate,
@@ -273,7 +273,7 @@ return Scaffold(
   ),
 ```
 
-![SimpleLangPicker](https://media.giphy.com/media/KkMgHSMjMgNvLFoNDY/giphy.gif)
+![SimpleLangPicker](https://media.giphy.com/media/ftnE6PSkXSYzlX87Ob/giphy.gif)
 
 
 The power of **fts** is the simplicity to keep a single structured data source.
@@ -294,10 +294,14 @@ open Terminal and run:
 
 `fts run`
 
-Right away, new columns in your worksheet will hold the new available locales with the automatic translations and everything will be synced (even [iOS locales](https://flutter.dev/docs/development/accessibility-and-localization/internationalization#localizing-for-ios-updating-the-ios-app-bundle) plist if you are on macos). 
+Right away, new columns in your worksheet will hold the new available locales with the automatic translations and everything will be synced (also the [app bundles](#localizing-ios-and-macos).)
 
 ... hot-reload
 
 ![new locales on hot reload](https://media.giphy.com/media/dL0pkb0ZcffJmCSeoh/giphy.gif)
 
+### Localizing iOS and MacOS
 
+If you are on macos, the cli will update the [localization for ios and macos](https://flutter.dev/docs/development/accessibility-and-localization/internationalization#localizing-for-ios-updating-the-ios-app-bundle) projects.
+
+![iOS locale sync](https://media.giphy.com/media/AHL11frYwY4iMZg38n/giphy.gif)
