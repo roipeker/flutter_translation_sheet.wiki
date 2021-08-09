@@ -300,6 +300,98 @@ Right away, new columns in your worksheet will hold the new available locales wi
 
 ![new locales on hot reload](https://media.giphy.com/media/ftnE6PSkXSYzlX87Ob/giphy.gif)
 
+
+## Pluralization
+
+Based on the [official docs](https://docs.google.com/document/d/10e0saTfAv32OZLRmONy866vnaw0I2jwL8zukykpgWBc/edit), the supported plural forms are:
+
+* **=0** : zero
+* **=1** : one
+* **=2** : two
+* **few** : few
+* **many** : many
+* **other** : other (required)
+
+
+> To define a plural message, we need a variable that defines quantity.
+> After you define the `key:`, use this pseudo-code structure as reference:
+> ```yaml
+> keyName:
+>   plural:quantityVariable:
+>     =1: Singular
+>     =other: Default plural form
+> ```
+
+Modify `strings/strings.yaml` to use plurals:
+```yaml
+appbarTitle: Flutter Demo Home Page
+tooltip: Increment
+counterMessage:
+  plural:count:
+    =0: "You haven't pushed the button"
+    =1: "You pushed the button once"
+    =2: "You pushed the button twice"
+    other: "You pushed the button {{count}} times"
+```
+
+Sync the changes running `fts run`
+
+If you check the worksheet, each variant of the plural takes a row.
+
+And the placeholder `{{count}}` is replaced by `{{0}}`. This is to avoid the translation of the variable name, in some weird cases GoogleTranslate might break the braces, like `{0}}`, but `fts` will detect the pattern anyway. The actual variables names are saved locally next to your master yaml file, in `vars.lock`.
+
+### Modifying translations
+
+As I speak Spanish, I can spot an inaccurate translation in the `es` column. 
+When you try to edit the cell's text, you will see the translate formula instead:
+![cell formula](https://user-images.githubusercontent.com/33768711/128765525-3b596383-cef1-4a6d-b78d-ca44728a4c1d.png)
+
+Although you can type right away and replace the cell's content with the raw text, might be more practical to have the raw translated text:
+
+1. Select all cells (⌘+A or Ctrl+A)
+1. Copy (⌘+C or Ctrl+C)
+1. Paste "special" (⌘+Shift+V or Ctrl+Shift+V)
+
+Or right click on the selection and find the context menu item:
+![Paste Special](https://user-images.githubusercontent.com/33768711/128765528-5d7b9248-341b-46a7-8b3d-9e82f7fa590c.png)
+
+In this case, the modification is simple: "Empujaste" > "Apretaste". But it requires `fts` to get the updated strings from the sheet...
+
+Instead of using the `run` command, we can use `fetch`, as there's no need to sync the source data into the sheet... only retrieve the values, so overall, it's a faster and light process as long as you didn't change the keys or master text in `strings.yaml`.
+
+Run in your terminal:
+```bash
+fts fetch
+```
+
+And the output files (arb in this case) will be updated.
+
+Back to `main.dart`, modify the Scaffold's body to use the `counterMessage` instead of the default counter Text:
+
+```dart
+body: Center(
+  child: Column(
+    mainAxisAlignment: MainAxisAlignment.center,
+    children: <Widget>[
+      Text(loc.counterMessage(_counter)), /// new line, takes the count (int)
+    ],
+  ),
+),
+```
+
+... hot-reload
+
+![Intl plurals](https://media.giphy.com/media/PsGWQK9nfuDNxkL4vf/giphy.gif)
+
+
+#### Final note:
+
+For a reference of supported types and format using arb check [this link](https://docs.google.com/document/d/10e0saTfAv32OZLRmONy866vnaw0I2jwL8zukykpgWBc/edit).
+
+> Currently Flutter's Intl code generator doesn't support Gender and Selector modifiers.
+
+
+
 ### Localizing iOS and MacOS
 
 If you are on macos, the cli will update the [localization for ios and macos](https://flutter.dev/docs/development/accessibility-and-localization/internationalization#localizing-for-ios-updating-the-ios-app-bundle) projects.
