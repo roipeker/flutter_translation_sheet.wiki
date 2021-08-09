@@ -39,7 +39,7 @@ flutter:
   generate: true
 ```
 
-Create `l10n.yaml` (required by intl generator) in the root of your project with the following content:
+Create `l10n.yaml` (required by intl generator) in your project's root with the following content:
 ```yaml
 ## l10.yaml
 arb-dir: lib/l10n
@@ -62,7 +62,7 @@ fts extract -s -p lib/ -o strings/strings.yaml
 
 ![fts extract output.](https://user-images.githubusercontent.com/33768711/128650920-37a858ce-1ac5-4169-bedc-87c50dbaaa11.png)
 
-*extract* searches recursively in the `--path lib/` for any dart files (check `fts extract --help` to define other extensions), and tries to capture the Strings it finds, by default creating the keys based on a counter (`textN`) and a folder-file structure.
+*extract* searches recursively in `--path lib/` for any dart files (check `fts extract --help` to define other extensions), and tries to capture the Strings it finds, by default creating the keys based on a counter (`textN`) and a folder-file structure.
 
 _strings/strings.yaml_
 
