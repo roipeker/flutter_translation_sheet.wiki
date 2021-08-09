@@ -1,4 +1,4 @@
-This sample shows how to use the [official Flutter](https://flutter.dev/docs/development/accessibility-and-localization/internationalization) approach.
+This sample shows how to integrate with the [official Flutter](https://flutter.dev/docs/development/accessibility-and-localization/internationalization) approach.
 
 ## step 1
 
