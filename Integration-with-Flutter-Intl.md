@@ -213,7 +213,7 @@ Widget build(BuildContext context) {
 }
 ``` 
 
-... and try `locale:Locale('es')` in your `MaterialApp`
+... try changing local in `MaterialApp` to `Locale('es')`
 
 ![intl counter app localized to 'es'](https://user-images.githubusercontent.com/33768711/128653172-98a7eacd-c63e-4440-b0c2-d54c658ab524.png)
 
@@ -223,11 +223,12 @@ Widget build(BuildContext context) {
 
 `fts` generated some utility code at `lib/i18n/i18n.dart` that can be used.
 
-`AppLocales` contains the available Locales, and `LangVo` objects which gives you english name, native name, flag and locale id of the current active locales... 
-Also, for quick testing switching languages, `SimpleLangPicker` widget, is a dropdown that automatically fills with the available Locales.
+`AppLocales` contains the available Locales and `LangVo` objects, which holds: english name, native name, emoji flag and locale id of the current active locales.
 
-### Make language change
-In order to change Locale (language), we need to re-build `MaterialApp`, you might do this with your preferred State Management solution, but to keep it simple for the wiki, we will use `ValueNotifier`.
+For a quick testing switching languages, `SimpleLangPicker`, is a dropdown menu that automatically fills the items with `AppLocales.available`.
+
+#### Make language change
+In order to change Locale (language), we need to re-build `MaterialApp`, you might do this with your preferred State Management solution, to keep it simple, we will use `ValueNotifier`.
 
 ```dart
 
@@ -257,9 +258,7 @@ class MyApp extends StatelessWidget {
 }
 ```
 
-This way, `currentLocale.value = Locale('ja');`, will rebuild `MaterialApp`...
-
-Let's use `SimpleLangPicker` Widget for the task.
+This way, assigning a new value to `currentLocale.value` will rebuild `MaterialApp`.
 
 ```dart
 return Scaffold(
@@ -274,12 +273,10 @@ return Scaffold(
   ),
 ```
 
-The app looks more responsive:
-
 ![SimpleLangPicker](https://media.giphy.com/media/KkMgHSMjMgNvLFoNDY/giphy.gif)
 
 
-The power of **fts** is the simplicity to maintain your Strings after the initial setup.
+The power of **fts** is the simplicity to keep a single structured data source.
 Add a [a few more languages](https://cloud.google.com/translate/docs/languages) to trconfig.yaml.
 
 ```yaml
@@ -297,16 +294,10 @@ open Terminal and run:
 
 `fts run`
 
-In no time (couple of seconds) new columns will hold the new available locales with the automatic translations and everything will be synced (code and even iOS locale plist!). 
+Right away, new columns in your worksheet will hold the new available locales with the automatic translations and everything will be synced (even [iOS locales](https://flutter.dev/docs/development/accessibility-and-localization/internationalization#localizing-for-ios-updating-the-ios-app-bundle) plist if you are on macos). 
 
 ... hot-reload
 
 ![new locales on hot reload](https://media.giphy.com/media/dL0pkb0ZcffJmCSeoh/giphy.gif)
-
-
-
-
-
-
 
 
