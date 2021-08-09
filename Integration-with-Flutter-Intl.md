@@ -8,6 +8,7 @@ This sample shows how to integrate with the [official Flutter](https://flutter.d
 * [Step 4](#step-4)
 * [Step 5](#step-5)
 * [Step 6](#step-6)
+* [Make language change](#make-language-change)
 * [Pluralization](#pluralization)
 * [Modifying Translations](#modifying-translations)
 * [Localizing iOS and MacOS](#localizing-ios-and-macos)
@@ -238,11 +239,11 @@ Seems like GoogleTranslate didn't translate the text properly, [you will see lat
 
 ### fts code utilities:
 
-`fts` generated some utility code at `lib/i18n/i18n.dart` that can be used.
+`fts` generates some utility code at `lib/i18n/i18n.dart` to simplify part of the integration.
 
-`AppLocales` contains the available Locales and `LangVo` objects, which holds: english name, native name, emoji flag and locale id of the current active locales.
+`AppLocales` contains the available Locales and `LangVo` objects (`LangVo` (ValueObjects models) holds some useful properties: english name, native name, emoji flag and locale id and instance) of the current available locales.
 
-For a quick testing switching languages, `SimpleLangPicker`, is a dropdown menu that automatically fills the items with `AppLocales.available`.
+For quick tests switching languages, `SimpleLangPicker`, is a dropdown menu that automatically fills the items with `AppLocales.available`.
 
 #### Make language change
 In order to change Locale (language), we need to re-build `MaterialApp`, you might do this with your preferred State Management solution, to keep it simple, we will use `ValueNotifier`.
