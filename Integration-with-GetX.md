@@ -131,13 +131,11 @@ And your project should have new files and folders generated:
 
 ## step 5
 
-Open `lib/main.dart` and add modify `GetMaterialApp` to support locales:
+Open `lib/main.dart` and modify `GetMaterialApp` to support locales:
 
 ```dart
 import 'i18n/i18n.dart';
-```
-
-```dart
+/// ...
 return GetMaterialApp(
   debugShowCheckedModeBanner: false,
   localeResolutionCallback: (_, __) => const Locale('en'),
@@ -168,15 +166,18 @@ appBar: AppBar(
 After hot-restart you should see:
 ![getx localized appbar title in es](https://user-images.githubusercontent.com/33768711/128787299-9100cca7-15d2-435a-b9ad-e84a1482746c.png)
 
-Is very easy to get translated text this way. Yet, we should agree that relying on existing Strings in the app as keys is pretty dangerous, and doesn't scale well. Just know that you have the option to use it like this :)
+Is really easy to get a String translated in this way; yet, we should agree that relying on existing Strings in the app as keys **is dangerous**, and doesn't scale well. Just know that you have the option to quickly localize your Strings this way.
 
-To play safe, let's use the keys instead.
+To be safe, we'll use the keys instead.
+
 Change in `GetMaterialApp`:
 ```dart
 translationsKeys: TData.byKeys,
 ```
 
-Using the `keys` defined in trconfig.yaml in [step 2](#step-2), we access the Map associated with the current locale. Let's change the AppBar's title again:
+Using the keys defined in trconfig.yaml, in [step 2](#step-2), we access the `Map` associated with the current locale. 
+
+Let's change the AppBar's title again:
 
 ```dart
 appBar: AppBar(
@@ -186,11 +187,12 @@ appBar: AppBar(
 ```
 
 You should see exactly the same text. 
-Using keys like this allow us to change the master text independently from the code, and scale without issues. But in bigger apps, becomes tedious very soon to look which key we used or belongs to a specific UI. 
+Using keys like this allow us to change the master text independently from the code, and scale without issues. But in bigger apps, when you have hundreds of localized strings, becomes tedious very soon to look which key is the correct one for specific UI element. 
 
-Also, hardcoded Strings are error-prone, let's say we make a typo and write `appbarTitl` or `appbartitle`... the keys will not match, and even if the missing key error will be visible on screen while you test your app; if the app is big enough, with several nested Routes, it will become risky to make a mistake you will not notice.
+Also, hardcoded Strings are error-prone, let's say we make a typo and write `appbarTitl` or `appbartitle` ... the key doesn't exists in the translation `Map`, and even if the missing key error will be visible on screen while you test your app; if the app is big enough, with several nested Routes, it will become risky to make a mistake you will not notice.
 
-That's why we have `keys_id: TKeys` in trconfig.yaml. It contains key access in a Type-safe way to navigate through the objects, replicating the master text yaml Map.
+That's why we have `keys_id: TKeys` in trconfig.yaml. 
+It resolves the key access in a Type-safe way, navigating through the objects, replicating the master text structure in strings.yaml
 
 ```dart
 appBar: AppBar(
@@ -200,7 +202,7 @@ appBar: AppBar(
 ),
 ```
 
-Now we have code hinting for the keys (remember it just resolves the actual key String, so you have to add the `.tr`)
+Now, we have code hints in the IDE for the keys (remember it just resolves the actual key String, so you have to add the `.tr`)
 
 ![using TKeys in getx](https://user-images.githubusercontent.com/33768711/128789707-589b1b5b-32f7-441c-a3f1-96c24f44d1a5.png)
 
@@ -210,12 +212,15 @@ Maybe you notice we need to add the variable `counter` in our Strings
 
 ### GetX Placeholders
 
-In getx you have 2 ways to add the placeholders, using positional arguments `List<String>`, or [parameters](https://github.com/jonataslaw/getx#using-translation-with-parameters) `Map<String,String>`.
+In getx you have 2 ways to add the placeholders:
+- using positional arguments `List<String>`
+- or [parameters](https://github.com/jonataslaw/getx#using-translation-with-parameters) `Map<String,String>`.
 
-The parameters in GetX are interpreted as `@variable`, so we need to modify trconfig.yaml to generate placeholders in that fashion, that's the purpose of `param_output_pattern`:
+The translation parameters in GetX are interpreted as `@variable`, so we need to modify trconfig.yaml to generate placeholders in that fashion. That's the purpose of `param_output_pattern`:
 
 ```yaml
-param_output_pattern: "@*"
+## param_output_pattern: "{*}"
+param_output_pattern: "@*" ## new
 ```
 
 As we don't change our master data structure in strings.yaml, you can run `fts fetch`.
