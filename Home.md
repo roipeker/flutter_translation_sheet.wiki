@@ -8,4 +8,8 @@ Once set it up, the cli tool allows you to have a super fast and organized flow 
 
 1. Follow the [Configuration guide](https://github.com/roipeker/flutter_translation_sheet/wiki/Configuration-setup)
 
-1. Integration example with [Flutter's Intl using arb generation](https://github.com/roipeker/flutter_translation_sheet/wiki/Integration-with-Flutter-Intl)
+Tutorials: 
+
+* Integrate with [Flutter's Intl using arb generation](https://github.com/roipeker/flutter_translation_sheet/wiki/Integration-with-Flutter-Intl)
+
+* Integrate with [GetX](https://github.com/roipeker/flutter_translation_sheet/wiki/Integration-with-GetX)
