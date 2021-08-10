@@ -4,6 +4,21 @@ Use the following [template](https://github.com/roipeker/flutter_translation_she
 
 It uses `GetMaterialApp` and a local `HomePageController` to control the counter.
 
+
+#### Summary:
+
+* [Step 1](#step-1)
+* [Step 2](#step-2)
+* [Step 3](#step-3)
+* [Step 4](#step-4)
+* [Step 5](#step-5)
+* [Step 6](#step-6)
+* [Step 7](#step-7)
+* [Make language change](#make-language-change)
+* [Modifying Translations](#modifying-translations)
+
+***
+
 ## step 1
 
 If you come from the [Setup Wiki](https://github.com/roipeker/flutter_translation_sheet/wiki/Configuration-setup), delete the following folders and their contents so you can start clean:
@@ -276,7 +291,7 @@ open Terminal and run:
 
 `fts run`
 
-Right away, new columns in your worksheet will hold the new available locales with the automatic translations and everything will be synced (also the [app bundles](#localizing-ios-and-macos).)
+Right away, new columns in your worksheet will hold the new available locales with the automatic translations and everything will be synced (also the [app bundles](https://github.com/roipeker/flutter_translation_sheet/wiki/Integration-with-Flutter-Intl/_edit#localizing-ios-and-macos).)
 
 
 ... hot-restart
