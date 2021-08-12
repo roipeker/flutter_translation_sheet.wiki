@@ -5,19 +5,23 @@ Use the following [template](https://github.com/roipeker/flutter_translation_she
 It uses `GetMaterialApp` and a local `HomePageController` to control the counter.
 
 
-#### Summary:
 
-* [Step 1](#step-1)
-* [Step 2](#step-2)
-* [Step 3](#step-3)
-* [Step 4](#step-4)
-* [Step 5](#step-5)
-* [Step 6](#step-6)
-* [Step 7](#step-7)
-* [Make language change](#make-language-change)
-* [Modifying Translations](#modifying-translations)
+## Table of contents:
 
-***
+<details>
+<summary>Click to expand</summary>
+
+- [Step 1](#step-1)
+- [Step 2](#step-2)
+- [Step 3](#step-3)
+- [Step 4](#step-4)
+- [Step 5](#step-5)
+- [Step 6](#step-6)
+- [Step 7](#step-7)
+- [Make language change](#make-language-change)
+- [Modifying Translations](#modifying-translations)
+
+</details>
 
 ## step 1
 
@@ -46,7 +50,12 @@ Open your terminal and execute:
 fts extract -s -p lib/ -o strings/strings.yaml
 ```
 
+<details>
+<summary>show sample</summary>
+
 ![fts extract output.](https://user-images.githubusercontent.com/33768711/128784203-469db47f-076c-477e-8abd-a5a86451cff4.png)
+
+</details>
 
 *extract* searches recursively in `--path lib/` for any dart files (check `fts extract --help` to define other extensions), and tries to capture the Strings it finds, by default creating the keys based on a counter (`textN`) and a folder-file structure.
 
@@ -122,12 +131,22 @@ gsheets:
 
 In the Terminal execute `fts run` again. The output might be a little verbose, but shows you the progress while it tries to sync the data, clearing some, now, inexistent keys from the sheet and creating new rows for the data we just defined in `strings.yaml`.
 
-The worksheet should look like this:
+
+<details>
+<summary>The worksheet should look like this:</summary>
+
 ![new data in google sheet](https://user-images.githubusercontent.com/33768711/128784882-134548b0-596a-47ec-861d-6b064e26218c.png)
 
-And your project should have new files and folders generated:
+</details>
+
+
+
+<details>
+<summary>And your project should have new files and folders generated:</summary>
+
 ![getx project view](https://user-images.githubusercontent.com/33768711/128785044-f25f3a70-58c1-4cac-aac8-229c87ab4da9.png)
 
+</details>
 
 ## step 5
 
@@ -335,8 +354,8 @@ fts fetch
 ```
 
 And the output files (dart files in this case) will be updated:
-![update text with fts fetch](https://media.giphy.com/media/XCMHFNMZNbMI5PZIoJ/giphy.gif)
 
+![update text with fts fetch](https://media.giphy.com/media/XCMHFNMZNbMI5PZIoJ/giphy.gif)
 
 ***
 
