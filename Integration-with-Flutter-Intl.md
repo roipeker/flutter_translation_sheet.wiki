@@ -1,20 +1,22 @@
 This sample shows how to integrate with the [official Flutter](https://flutter.dev/docs/development/accessibility-and-localization/internationalization) approach.
 
-#### Summary:
+## Table of contents:
 
-* [Step 1](#step-1)
-* [Step 2](#step-2)
-* [Step 3](#step-3)
-* [Step 4](#step-4)
-* [Step 5](#step-5)
-* [Step 6](#step-6)
-* [Make language change](#make-language-change)
-* [Pluralization](#pluralization)
-* [Modifying Translations](#modifying-translations)
-* [Localizing iOS and MacOS](#localizing-ios-and-macos)
+<details>
+<summary>Click to expand</summary>
 
-***
+- [Step 1](#step-1)
+- [Step 2](#step-2)
+- [Step 3](#step-3)
+- [Step 4](#step-4)
+- [Step 5](#step-5)
+- [Step 6](#step-6)
+- [Make language change](#make-language-change)
+- [Pluralization](#pluralization)
+- [Modifying Translations](#modifying-translations)
+- [Localizing iOS and MacOS](#localizing-ios-and-macos)
 
+</details>
 
 ## step 1
 
